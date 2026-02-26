@@ -1,5 +1,7 @@
 # MSC MCP Server
 
+[![npm version](https://img.shields.io/npm/v/msc-mcp.svg)](https://www.npmjs.com/package/msc-mcp)
+
 MCP Server lấy thông báo từ Hệ thống Mua sắm công (muasamcong.mpi.gov.vn).
 
 ## Tính năng
@@ -11,7 +13,21 @@ MCP Server lấy thông báo từ Hệ thống Mua sắm công (muasamcong.mpi.g
 
 ## Cài đặt
 
+### Dùng npx (khuyên dùng)
+
+Không cần cài đặt, chỉ cần cấu hình MCP client (xem phần Cấu hình bên dưới).
+
+### Cài đặt global
+
 ```bash
+npm install -g msc-mcp
+```
+
+### Từ source
+
+```bash
+git clone https://github.com/huydepzai121/mcp_msc.git
+cd mcp_msc
 npm install
 npm run build
 ```
@@ -21,6 +37,21 @@ npm run build
 ### Claude Desktop
 
 Thêm vào file `claude_desktop_config.json`:
+
+**Dùng npx (khuyên dùng):**
+
+```json
+{
+  "mcpServers": {
+    "msc-mcp": {
+      "command": "npx",
+      "args": ["-y", "msc-mcp"]
+    }
+  }
+}
+```
+
+**Dùng local path:**
 
 ```json
 {
@@ -36,6 +67,19 @@ Thêm vào file `claude_desktop_config.json`:
 ### Cursor
 
 Thêm vào MCP settings:
+
+**Dùng npx:**
+
+```json
+{
+  "msc-mcp": {
+    "command": "npx",
+    "args": ["-y", "msc-mcp"]
+  }
+}
+```
+
+**Dùng local path:**
 
 ```json
 {
