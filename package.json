@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "msc-mcp": "./build/index.js"
+    "msc-mcp": "build/index.js"
   },
   "scripts": {
     "build": "tsc && chmod 755 build/index.js"
@@ -12,7 +12,14 @@
     "build"
   ],
   "description": "MCP Server cho Hệ thống Mua sắm công (muasamcong.mpi.gov.vn) - lấy thông báo đấu thầu quốc gia",
-  "keywords": ["mcp", "mua-sam-cong", "vietnam", "procurement", "notification", "muasamcong"],
+  "keywords": [
+    "mcp",
+    "mua-sam-cong",
+    "vietnam",
+    "procurement",
+    "notification",
+    "muasamcong"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/huydepzai121/mcp_msc.git"
