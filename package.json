@@ -11,6 +11,15 @@
   "files": [
     "build"
   ],
+  "description": "MCP Server cho Hệ thống Mua sắm công (muasamcong.mpi.gov.vn) - lấy thông báo đấu thầu quốc gia",
+  "keywords": ["mcp", "mua-sam-cong", "vietnam", "procurement", "notification", "muasamcong"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huydepzai121/mcp_msc.git"
+  },
+  "homepage": "https://github.com/huydepzai121/mcp_msc#readme",
+  "license": "MIT",
+  "author": "huynt28102001",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
     "zod": "^4.3.6"
