@@ -128,9 +128,9 @@ server.tool(
         pageNumber,
         commonNoti,
       });
-      const items = data?.data ?? data?.items ?? [];
-      const total = data?.total ?? data?.totalCount ?? 0;
-      const totalPages = Math.ceil(total / pageSize);
+      const items = data?.page?.content ?? data?.data ?? data?.items ?? [];
+      const total = data?.page?.totalElements ?? data?.total ?? data?.totalCount ?? 0;
+      const totalPages = data?.page?.totalPages ?? Math.ceil(total / pageSize);
 
       if (!Array.isArray(items) || items.length === 0) {
         return {
@@ -192,7 +192,7 @@ server.tool(
         pageNumber: 0,
         commonNoti,
       });
-      const items = data?.data ?? data?.items ?? [];
+      const items = data?.page?.content ?? data?.data ?? data?.items ?? [];
       const item = Array.isArray(items)
         ? items.find(
             (n: any) =>
@@ -220,14 +220,19 @@ server.tool(
       const views = item.viewCount ?? 0;
 
       let attachments = "Không có";
-      const files = item.attachments ?? item.files ?? [];
-      if (Array.isArray(files) && files.length > 0) {
-        attachments = files
-          .map(
-            (f: any) =>
-              `- ${f.fileName ?? f.name ?? "file"} (ID: ${f.fileId ?? f.id ?? "?"})`
-          )
-          .join("\n");
+      if (item.docFilePath || item.docFileId) {
+        const fileName = item.docFilePath ?? "file";
+        attachments = `- ${fileName} (ID: ${item.docFileId ?? "?"})`;
+      } else {
+        const files = item.attachments ?? item.files ?? [];
+        if (Array.isArray(files) && files.length > 0) {
+          attachments = files
+            .map(
+              (f: any) =>
+                `- ${f.fileName ?? f.name ?? "file"} (ID: ${f.fileId ?? f.id ?? "?"})`
+            )
+            .join("\n");
+        }
       }
 
       const text = [
